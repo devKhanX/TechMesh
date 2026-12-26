@@ -2,7 +2,6 @@ import json, os, re
 from groq import Groq
 
 VISION_MODEL=os.getenv("VISION_MODEL","qwen/qwen3.8-27b")
-TEXT_MODEL=os.getenv("TEXT_MODEL","openai/gpt-oss-20b")
 TONES={"emotional":"warm and heartfelt","funny":"humorous and witty","dramatic":"cinematic and suspenseful","formal":"professional and journalistic","kids":"playful and simple for children","detective":"hard-boiled detective"}
 
 def client():
@@ -47,7 +46,7 @@ def analyze(image,tone):
 
 def followup(image,question):
     raw=complete([{"role":"user","content":[{"type":"image_url","image_url":{"url":image}},
-      {"type":"text","text":"Answer accurately about this image, and say if uncertain. Question: "+question[:1000]}]}],TEXT_MODEL,500)
+      {"type":"text","text":"Answer accurately about this image, and say if uncertain. Question: "+question[:1000]}]}],tokens=500)
     return str(raw or "").strip()
 
 def compare(first,second):

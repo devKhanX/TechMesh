@@ -14,7 +14,7 @@ A rebuilt Flask app for the TechMesh '26 multimodal image understanding and stor
 3. Copy .env.example to .env and set GROQ_API_KEY.
 4. Run python app.py and open http://localhost:5000.
 
-Demo mode works without a model key. Live analysis needs a valid Groq key and network access.
+The Demo dashboard works without a model key. Live analysis needs a valid Groq key and network access.
 
 ## Structure
 app.py is the WSGI entry point. techmesh/ contains the Flask factory, routes, and model service. templates/ contains the interface. static/css and static/js contain presentation and browser behavior.
